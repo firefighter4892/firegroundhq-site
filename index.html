@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fireground HQ</title>
+<meta name="claude:search" content="Marketing website for Fireground HQ, web apps for career fire departments: an incident Command Board with unit assignments, PAR timers and optional alert feeds, and an NFPA 1550 health and safety self-assessment. Red and charcoal fire-service look with a tablet mock-up, pricing tiers, security notes and a demo request form. A software landing page or product site.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121314);--ink:light-dark(#17181a,#eeeeec);--soft:light-dark(#55595f,#a9adb2);--red:#b3121b;--red2:light-dark(#8e0d14,#d8323a);--char:#1d1f22;--panel:light-dark(#f3f1ee,#1b1d1f);--line:light-dark(#dcd8d2,#2e3134);--gold:#f2b705}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;font-weight:700;line-height:1.05;margin:0 0 .4em}
+h1{font-size:clamp(38px,5.4vw,58px)}h2{font-size:clamp(32px,4vw,46px)}h3{font-size:24px}
+p{margin:0 0 1em;max-width:66ch}
+a{color:inherit}
+.band{padding-block:clamp(40px,6vw,88px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+nav{position:sticky;top:0;z-index:5;background:var(--char);color:#fff;padding:10px max(5vw,16px)}
+nav .wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font:700 24px "Barlow Condensed",sans-serif;text-decoration:none;color:#fff;margin-right:auto}
+nav .links{display:flex;gap:18px;flex-wrap:wrap}
+nav .links a{text-decoration:none;color:#d9dadc;font-weight:500;padding:10px 0}
+nav .links a:hover{color:#fff}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:6px;background:var(--red);color:#fff;font-weight:600;text-decoration:none;border:0;font-size:16px;cursor:pointer;font-family:inherit}
+.btn:hover{background:#c91a24}.btn.ghost{background:transparent;border:2px solid currentColor}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.hero{background:var(--red);color:#fff}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero p{font-size:19px;color:#ffe9e9}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
+.note{font-size:13px;color:var(--soft);margin-top:8px}.hero .note{color:#ffd0d0}
+/* tablet mock */
+.tab{background:#0e0f10;border-radius:22px;padding:14px;box-shadow:0 30px 60px rgba(40,0,0,.45)}
+.scr{background:#f6f5f3;color:#17181a;border-radius:10px;overflow:hidden;font-size:13px}
+.bar{background:var(--char);color:#fff;display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;padding:10px 14px}
+.bar b{font:700 17px "Barlow Condensed",sans-serif}
+.pill{background:var(--red);border-radius:4px;padding:2px 8px;font-weight:600}
+.par{margin-left:auto;background:var(--gold);color:#17181a;border-radius:4px;padding:2px 10px;font-weight:700}
+.alert{background:#fff4d6;border-bottom:1px solid #e8d59a;padding:7px 14px}
+.grid2{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:12px;padding:12px}
+.card{background:#fff;border:1px solid #dcd8d2;border-radius:8px;padding:10px}
+.card h4{margin:0 0 6px;font:700 15px "Barlow Condensed",sans-serif;color:#55595f}
+.u{display:flex;justify-content:space-between;gap:8px;padding:5px 0;border-top:1px solid #eee}
+.u:first-of-type{border-top:0}
+.u span:first-child{font-weight:700}
+.ck{display:flex;gap:8px;padding:4px 0}.ck i{width:14px;height:14px;border-radius:3px;border:2px solid #9a9ea4;flex:none;margin-top:2px}
+.ck.done i{background:#2f7d32;border-color:#2f7d32}
+/* sections */
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:start}
+ul.feat{list-style:none;padding:0;margin:0;display:grid;gap:14px}
+ul.feat li{padding-left:20px;position:relative}
+ul.feat li::before{content:"";position:absolute;left:0;top:.55em;width:9px;height:9px;background:var(--red2);transform:rotate(45deg)}
+ul.feat b{display:block}
+.alt{background:var(--panel)}
+.prog .row{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 3em;gap:10px;align-items:center;padding:7px 0;border-top:1px solid var(--line)}
+.prog .track{height:12px;background:var(--line);border-radius:6px;overflow:hidden}
+.prog .fill{height:100%;background:var(--red2)}
+.prog .row span:last-child{text-align:right;font-weight:600}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:24px}
+.step{border-top:4px solid var(--red);padding-top:12px}
+.step b{font:700 22px "Barlow Condensed",sans-serif;display:block}
+.dark{background:var(--char);color:#eeeeec}.dark .note{color:#b5b8bc}
+.tbl{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;padding:12px 10px;border-bottom:1px solid #3a3d41}
+th{font:700 17px "Barlow Condensed",sans-serif;color:#fff}
+td.n{font-weight:600;font-size:19px;color:#fff}
+.dark .hi{background:#2a1517}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+label{display:grid;gap:4px;font-weight:600;font-size:15px}
+input,select,textarea{font:16px Barlow,sans-serif;padding:10px 12px;min-height:44px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+.full{grid-column:1/-1}
+#ok{display:none;background:var(--panel);border-left:4px solid var(--red);padding:12px 14px}
+footer{background:#0e0f10;color:#a9adb2;font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between}
+@media(max-width:860px){.hero .wrap,.split{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.grid2,form{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:minmax(0,1fr)}nav .links{display:none}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid #3a3d41}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:#b5b8bc;font-weight:400;font-size:14px}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="logo" href="#top"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M15 2c2 5 8 8 8 15a8 8 0 0 1-16 0c0-4 2-6 4-8 0 3 1 5 3 5-1-4 0-8 1-12z" fill="#b3121b" stroke="#fff" stroke-width="1.5"/></svg>Fireground HQ</a>
+  <div class="links"><a href="#command">Command Board</a><a href="#nfpa">NFPA 1550</a><a href="#pricing">Pricing</a><a href="#security">Security</a></div>
+  <a class="btn" href="#demo">Request a demo</a>
+</div></nav>
+
+<header class="hero band" id="top"><div class="wrap">
+  <div>
+    <h1>Run the fireground and your safety program from one place</h1>
+    <p>Fireground HQ gives career fire departments a tablet-ready Command Board for incident command and accountability, plus a guided NFPA 1550 self-assessment for the Chief. Built inside the fire service, by people who run these incidents.</p>
+    <div class="ctas"><a class="btn ghost" href="#demo">Request a demo</a><a class="btn ghost" href="#pilot">Become a pilot department</a></div>
+  </div>
+  <div>
+    <div class="tab" role="img" aria-label="Command Board on a tablet showing a working fire with unit assignments and a PAR timer">
+      <div class="scr">
+        <div class="bar"><b>Command Board</b><span class="pill">Working fire</span><span>1420 Oak Ave · Command: BC1</span><span class="par">PAR due 08:42</span></div>
+        <div class="alert"><b>Incoming alert:</b> Structure fire, smoke showing, 2nd floor. E3 T1 E8 R1 BC1</div>
+        <div class="grid2">
+          <div class="card"><h4>Unit assignments</h4>
+            <div class="u"><span>E3</span><span>Fire attack, Side A</span></div>
+            <div class="u"><span>T1</span><span>Primary search</span></div>
+            <div class="u"><span>E8</span><span>Water supply</span></div>
+            <div class="u"><span>R1</span><span>RIT, staged Side A</span></div>
+            <div class="u"><span>BC1</span><span>Command, Side A/B</span></div>
+          </div>
+          <div class="card"><h4>Benchmarks</h4>
+            <div class="ck done"><i></i>Initial radio report</div>
+            <div class="ck done"><i></i>360 complete</div>
+            <div class="ck"><i></i>Primary all clear</div>
+            <div class="ck"><i></i>Fire under control</div>
+            <div class="ck"><i></i>Loss stopped</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="note">Sample incident for illustration.</p>
+  </div>
+</div></header>
+
+<section class="band" id="command"><div class="wrap split">
+  <div>
+    <h2>Command Board: accountability that keeps up with the incident</h2>
+    <p>Officers run it on the rig's iPad. It follows the way a company officer actually works: the initial radio report, the follow-up, assignments, and the benchmarks that tell command where things stand.</p>
+  </div>
+  <ul class="feat">
+    <li><b>Initial radio report and follow-up</b>Guided prompts so the first-in report is complete every time.</li>
+    <li><b>Unit assignments and PAR timers</b>See who is where, and get prompted when PAR is due.</li>
+    <li><b>Alerts from the service you already use</b>Connect Active911 or another paging feed, or enter incidents by hand. No feed required.</li>
+    <li><b>Your department's setup</b>Your units, stations, radio channels, SOG templates and logo.</li>
+  </ul>
+</div></section>
+
+<section class="band alt" id="nfpa"><div class="wrap split">
+  <div>
+    <h2>NFPA 1550 self-assessment, without the spreadsheet</h2>
+    <p>NFPA 1500 now lives inside NFPA 1550. Fireground HQ walks your health and safety committee through the review, tracks who owns each gap, and hands the Chief a clean report to share with city leadership.</p>
+    <ul class="feat">
+      <li><b>One place for the whole committee</b>Assign chapters, collect answers and evidence, and see progress live.</li>
+      <li><b>A report the Chief can use</b>Compliance by chapter, open gaps, owners and target dates.</li>
+      <li><b>Uses your copy of the standard</b>Prompts reference section numbers. Your department keeps its own licensed copy of NFPA 1550.</li>
+    </ul>
+  </div>
+  <div class="card prog" style="background:var(--bg);border-color:var(--line);padding:18px">
+    <h3>Assessment progress</h3>
+    <div id="prog"></div>
+    <p class="note">Sample data for illustration.</p>
+  </div>
+</div></section>
+
+<section class="band" id="pilot"><div class="wrap">
+  <h2>Founding pilot departments</h2>
+  <p>We're looking for a few career departments to help shape Fireground HQ. Pilots are free for 6 months, then half price for year one, with that price locked for two years.</p>
+  <div class="steps" id="steps"></div>
+</div></section>
+
+<section class="band dark" id="pricing"><div class="wrap">
+  <h2 style="color:#fff">Simple yearly pricing by department size</h2>
+  <p>One flat price per department per year. No per-user fees, and every member of your department can sign in.</p>
+  <div class="tbl"><table class="stack"><thead><tr><th>Department size</th><th>Command Board</th><th>NFPA 1550</th><th>Both</th></tr></thead><tbody id="price"></tbody></table></div>
+  <p class="note">Prices in US dollars per year. Departments with 21 or more stations get a quote.</p>
+</div></section>
+
+<section class="band" id="security"><div class="wrap split">
+  <div>
+    <h2>Built for city IT review</h2>
+    <p>Fireground HQ keeps each department's data walled off from every other department. It is designed not to store Criminal Justice Information. Alert details are shown live and cleared after the incident.</p>
+    <p class="note">A one-page security summary and vendor questionnaire answers are available on request.</p>
+  </div>
+  <ul class="feat">
+    <li><b>Multi-factor sign-in</b>Admins can disable an account instantly.</li>
+    <li><b>Encrypted</b>Data is encrypted in transit and at rest.</li>
+    <li><b>Audit log</b>Records sign-ins and admin changes.</li>
+    <li><b>Nightly backups</b>Restores are tested.</li>
+    <li><b>Your data stays yours</b>Export it or have it deleted at any time.</li>
+  </ul>
+</div></section>
+
+<section class="band alt" id="demo"><div class="wrap split">
+  <div>
+    <h2>See it on your own incidents</h2>
+    <p>Tell us about your department, and we'll set up a 30-minute demo with your units and stations loaded.</p>
+  </div>
+  <div>
+    <form id="f">
+      <label>Name<input id="name" name="name" autocomplete="name" required></label>
+      <label>Rank or title<input id="rank" name="rank"></label>
+      <label>Department<input id="dept" name="dept" required></label>
+      <label>Stations<select id="stations" name="stations"><option>Up to 5</option><option selected>6 to 10</option><option>11 to 20</option><option>21 or more</option></select></label>
+      <label>Work email<input id="email" name="email" type="email" autocomplete="email" required></label>
+      <label>Interested in<select id="interest" name="interest"><option>Both apps</option><option>Command Board</option><option>NFPA 1550 assessment</option><option>Becoming a pilot department</option></select></label>
+      <label class="full">Paging or alert service you use now<input id="paging" name="paging" placeholder="Active911, IamResponding, none"></label>
+      <div class="full"><button class="btn" type="submit">Request a demo</button></div>
+      <p id="ok" class="full" role="status"></p>
+    </form>
+  </div>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  <span><b style="color:#fff">Fireground HQ</b> · firegroundhq.com</span>
+  <span>Software for career fire departments. © 2026 Fireground HQ</span>
+</div></footer>
+
+<script>
+{
+  const prog=[["Ch. 4 Program",82],["Ch. 5 Training",64],["Ch. 6 Apparatus",71],["Ch. 7 PPE",88],["Ch. 8 Operations",57],["Ch. 10 Medical",43]];
+  document.getElementById('prog').innerHTML=prog.map(([n,v])=>`<div class="row"><span>${n}</span><div class="track"><div class="fill" style="width:${v}%"></div></div><span>${v}%</span></div>`).join('');
+  const steps=[["Talk","A 30-minute call with your officers about how you run incidents today."],["Set up","We load your units, stations and alert feed. Most departments are running in a week."],["Run it","90 days on real incidents and your 1550 review, with direct support."],["Decide","Keep it at the founding price, or walk away and take your data with you."]];
+  document.getElementById('steps').innerHTML=steps.map(([t,d])=>`<div class="step"><b>${t}</b>${d}</div>`).join('');
+  const price=[["Up to 5 stations","$2,400","$1,200","$3,000"],["6 to 10 stations","$4,200","$1,800","$5,100"],["11 to 20 stations","$7,200","$2,400","$8,200"]];
+  document.getElementById('price').innerHTML=price.map((r,i)=>`<tr${i==1?' class="hi"':''}>${r.map((c,j)=>`<td${j?' class="n"':''}>${c}</td>`).join('')}</tr>`).join('');
+  const f=document.getElementById('f'),ok=document.getElementById('ok');
+  f.addEventListener('submit',e=>{e.preventDefault();ok.style.display='block';ok.textContent='Thanks for your interest. Online requests are being connected this week. Until then, please check back soon.';});
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
